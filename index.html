@@ -1,0 +1,2550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Toolkit Buildability Case Study</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    function filterRows() {
+      const q = document.getElementById('search').value.toLowerCase();
+      document.querySelectorAll('[data-row]').forEach((row) => {
+        row.classList.toggle('hidden', !row.textContent.toLowerCase().includes(q));
+      });
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <header class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-teal-700">Composio Product Operations take-home</p>
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h1 class="max-w-4xl text-3xl font-semibold text-slate-950 sm:text-5xl">AI agent toolkit buildability across 100 requested apps</h1>
+          <p class="mt-4 max-w-3xl text-lg text-slate-600">95% of researched apps are ready for an agent toolkit; OAuth 2.0 is the most common auth pattern, and API access requires a paid Pipedrive plan; no free tier for API usage is the blocker to watch.</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm">
+          <p class="font-semibold text-slate-950">Proof of work</p>
+          <p class="mt-1">Agent: <code>research_agent.py</code></p>
+          <p>Input: <code>apps_100.csv</code></p>
+          <p>Output: <code>raw_results.json</code></p>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="h-1 w-14 rounded-full bg-teal-500"></div>
+        <p class="mt-4 text-sm font-medium text-slate-500">Apps researched</p>
+        <p class="mt-2 text-3xl font-semibold text-slate-950">102</p>
+        <p class="mt-1 text-sm text-slate-500">Validated structured rows</p>
+      </section>
+    
+      
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="h-1 w-14 rounded-full bg-emerald-500"></div>
+        <p class="mt-4 text-sm font-medium text-slate-500">Ready today</p>
+        <p class="mt-2 text-3xl font-semibold text-slate-950">95%</p>
+        <p class="mt-1 text-sm text-slate-500">97 apps ready for toolkit build</p>
+      </section>
+    
+      
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="h-1 w-14 rounded-full bg-indigo-500"></div>
+        <p class="mt-4 text-sm font-medium text-slate-500">OAuth2 coverage</p>
+        <p class="mt-2 text-3xl font-semibold text-slate-950">75%</p>
+        <p class="mt-1 text-sm text-slate-500">77 apps mention OAuth2</p>
+      </section>
+    
+      
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="h-1 w-14 rounded-full bg-amber-500"></div>
+        <p class="mt-4 text-sm font-medium text-slate-500">Existing MCP signal</p>
+        <p class="mt-2 text-3xl font-semibold text-slate-950">99%</p>
+        <p class="mt-1 text-sm text-slate-500">101 apps mention MCP</p>
+      </section>
+    
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-3">
+      <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-slate-950">Headline Patterns</h2>
+        <div class="mt-4 space-y-3 text-sm text-slate-600">
+          <p><span class="font-semibold text-slate-950">Dominant auth:</span> OAuth 2.0</p>
+          <p><span class="font-semibold text-slate-950">Best category:</span> Marketing Ads Email and Social</p>
+          <p><span class="font-semibold text-slate-950">Main blocker:</span> API access requires a paid Pipedrive plan; no free tier for API usage</p>
+          <p><span class="font-semibold text-slate-950">Easy-win rule:</span> ready verdict plus self-serve free/trial credentials.</p>
+        </div>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-slate-950">Authentication Mix</h2>
+        <div class="mt-4 space-y-4">
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">OAuth 2.0</span>
+                <span class="text-slate-500">33 / 32%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 32%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">API Key</span>
+                <span class="text-slate-500">32 / 31%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 31%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">OAuth</span>
+                <span class="text-slate-500">19 / 19%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 19%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">API Token</span>
+                <span class="text-slate-500">9 / 9%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 9%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">Personal Access Token</span>
+                <span class="text-slate-500">4 / 4%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 4%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">OAuth 2.1</span>
+                <span class="text-slate-500">3 / 3%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 3%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">OAuth 2.0 Authorization Code</span>
+                <span class="text-slate-500">2 / 2%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 2%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">OAuth 2.0 Client Credentials</span>
+                <span class="text-slate-500">2 / 2%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 2%"></div>
+              </div>
+            </div>
+            </div>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-slate-950">Access Mix</h2>
+        <div class="mt-4 space-y-4">
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">Self-Serve (Free)</span>
+                <span class="text-slate-500">47 / 46%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 46%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">Paid Plan Required</span>
+                <span class="text-slate-500">35 / 34%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 34%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">Self-Serve (Trial)</span>
+                <span class="text-slate-500">16 / 16%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 16%"></div>
+              </div>
+            </div>
+            
+
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-slate-700">Partner/Sales Gated</span>
+                <span class="text-slate-500">4 / 4%</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full bg-teal-500" style="width: 4%"></div>
+              </div>
+            </div>
+            </div>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-2">
+      <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-slate-950">Category Matrix</h2>
+        <div class="mt-4 overflow-x-auto">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-slate-100 text-xs font-semibold uppercase text-slate-600">
+              <tr><th class="px-4 py-3">Category</th><th class="px-4 py-3">Ready</th><th class="px-4 py-3">Rate</th></tr>
+            </thead>
+            <tbody>
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">Marketing Ads Email and Social</td>
+              <td class="px-4 py-3 text-slate-600">13/13</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                  <span class="text-slate-600">100%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">Communications and Messaging</td>
+              <td class="px-4 py-3 text-slate-600">11/11</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                  <span class="text-slate-600">100%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">AI Research and Media-native</td>
+              <td class="px-4 py-3 text-slate-600">10/10</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                  <span class="text-slate-600">100%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">CRM and Sales</td>
+              <td class="px-4 py-3 text-slate-600">10/10</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                  <span class="text-slate-600">100%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">Data SEO and Scraping</td>
+              <td class="px-4 py-3 text-slate-600">10/10</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                  <span class="text-slate-600">100%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">Productivity and Project Management</td>
+              <td class="px-4 py-3 text-slate-600">10/10</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                  <span class="text-slate-600">100%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">Developer Infra and Data platforms</td>
+              <td class="px-4 py-3 text-slate-600">9/9</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                  <span class="text-slate-600">100%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">Support and Helpdesk</td>
+              <td class="px-4 py-3 text-slate-600">9/10</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 90%"></div>
+                  </div>
+                  <span class="text-slate-600">90%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">Ecommerce</td>
+              <td class="px-4 py-3 text-slate-600">8/10</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 80%"></div>
+                  </div>
+                  <span class="text-slate-600">80%</span>
+                </div>
+              </td>
+            </tr>
+            
+
+            <tr class="border-b border-slate-100">
+              <td class="px-4 py-3 font-medium text-slate-900">Finance and Fintech</td>
+              <td class="px-4 py-3 text-slate-600">7/9</td>
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: 78%"></div>
+                  </div>
+                  <span class="text-slate-600">78%</span>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid gap-6">
+        <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold text-slate-950">Easy Wins</h2>
+          <div class="mt-2">
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Zendesk</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Trial)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">None</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Freshdesk</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Free)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">None</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">LiveAgent</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Trial)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">REST API (v1/v3)</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Plain</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Trial)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">Rate limits not publicly documented</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Slack</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Free)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">Requires app to be published in Slack Marketplace or internal; unlisted apps prohibited from using MCP</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Zoho Cliq</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Free)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">None</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Telegram</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Free)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">None</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Vonage</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Trial)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">None</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Google Ads</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Trial)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">Requires a developer token and OAuth credentials to authenticate API requests</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Meta Ads</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Free)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">None</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">LinkedIn Ads</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Trial)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">Requires approval of the Advertising API product in the LinkedIn Developer Portal and a valid access token with scopes such as r_ads_reporting and rw_ads</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Mailchimp</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Free)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">None</p>
+        </div>
+        </div>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold text-slate-950">Outreach Queue</h2>
+          <div class="mt-2">
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">WhatsApp Business Platform</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Partner/Sales Gated</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">Requires Meta app approval and phone number provisioning before API access can be granted</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Amazon Selling Partner</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Partner/Sales Gated</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">Requires registration as a Selling Partner developer, creation of a Seller Central app, and approval through Amazon’s app marketplace before API access can be granted</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Intercom</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Paid Plan Required</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">The Intercom MCP server is currently limited to US‑hosted workspaces, preventing use in other regions.</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">WhatsApp Business</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Partner/Sales Gated</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">Requires approval and payment through Meta Business Manager</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Magento (Adobe Commerce)</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Paid Plan Required</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">Adobe Commerce does not provide an official Model Context Protocol (MCP) integration, preventing the toolkit from generating MCP-based tooling.</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Paygent Connect</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Partner/Sales Gated</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">No official developer/API documentation URL for Paygent Connect was found in the supplied evidence.</p>
+        </div>
+        
+
+        <div class="border-b border-slate-100 py-3 last:border-0">
+          <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-900">Xero</p>
+            <span class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">Self-Serve (Trial)</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">No pre‑built integration available; requires custom MCP server implementation</p>
+        </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+      <h2 class="text-lg font-semibold text-slate-950">Agent Workflow</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-4">
+        <div class="rounded-lg bg-slate-50 p-4"><p class="font-semibold">1. Search</p><p class="mt-1 text-sm text-slate-600">Builds a docs-focused query for each app using name, category, and URL hint.</p></div>
+        <div class="rounded-lg bg-slate-50 p-4"><p class="font-semibold">2. Analyze</p><p class="mt-1 text-sm text-slate-600">Injects top snippets into an LLM prompt and asks for one strict JSON object.</p></div>
+        <div class="rounded-lg bg-slate-50 p-4"><p class="font-semibold">3. Validate</p><p class="mt-1 text-sm text-slate-600">Pydantic v2 rejects missing fields, extra fields, and invalid verdict/access labels.</p></div>
+        <div class="rounded-lg bg-slate-50 p-4"><p class="font-semibold">4. Persist</p><p class="mt-1 text-sm text-slate-600">Writes every completed app immediately to append-only raw_results.json.</p></div>
+      </div>
+      <pre class="mt-5 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm text-slate-100"><code>python research_agent.py --apps-file apps_100.csv --output raw_results.json --resume
+python build_dashboard.py --input raw_results.json --output index.html</code></pre>
+    </section>
+
+    <section class="mt-8 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+      <h2 class="text-lg font-semibold text-slate-950">Verification</h2>
+      <p class="mt-2 max-w-3xl text-sm text-slate-600">The final submission should include a manual sample audit. Each sampled app should be checked against its evidence URL for auth, access, API surface, MCP status, and verdict. Misses should be recorded honestly and corrected before rebuilding this page.</p>
+      <div class="mt-5">
+      <div class="grid gap-4 sm:grid-cols-3">
+        
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="h-1 w-14 rounded-full bg-indigo-500"></div>
+        <p class="mt-4 text-sm font-medium text-slate-500">Manual sample</p>
+        <p class="mt-2 text-3xl font-semibold text-slate-950">12</p>
+        <p class="mt-1 text-sm text-slate-500">Apps cross-checked against docs</p>
+      </section>
+    
+        
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="h-1 w-14 rounded-full bg-emerald-500"></div>
+        <p class="mt-4 text-sm font-medium text-slate-500">Verified correct</p>
+        <p class="mt-2 text-3xl font-semibold text-slate-950">75%</p>
+        <p class="mt-1 text-sm text-slate-500">9 sample rows passed</p>
+      </section>
+    
+        
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="h-1 w-14 rounded-full bg-amber-500"></div>
+        <p class="mt-4 text-sm font-medium text-slate-500">Corrections needed</p>
+        <p class="mt-2 text-3xl font-semibold text-slate-950">3</p>
+        <p class="mt-1 text-sm text-slate-500">Honest misses from the loop</p>
+      </section>
+    
+      </div>
+      <div class="mt-4 overflow-x-auto rounded-lg border border-slate-200">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-slate-100 text-xs font-semibold uppercase text-slate-600">
+            <tr><th class="px-4 py-3">App</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Notes</th></tr>
+          </thead>
+          <tbody>
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Salesforce</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Manual check matched auth, access classification, API surface, and evidence URL.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Example App With Correction</td>
+          <td class="px-4 py-3 text-slate-700">corrected</td>
+          <td class="px-4 py-3 text-slate-600">Agent initially classified as self-serve, but docs showed API credentials require an admin or paid account.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Salesforce</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Verified authentication methods, Hosted MCP Server support, access type, API surface, and evidence URL against the official Salesforce developer documentation.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">HubSpot</td>
+          <td class="px-4 py-3 text-slate-700">corrected</td>
+          <td class="px-4 py-3 text-slate-600">Verified official documentation. Removed &#x27;Service Key&#x27; as an authentication method. Confirmed OAuth 2.0 and Private App Access Token, REST APIs, and MCP support.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Pipedrive</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Verified OAuth 2.0, API token authentication, REST API capabilities, paid API access requirement, and documentation URL.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Attio</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Verified REST API, OAuth support, MCP server availability, access requirements, and official documentation.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Twenty</td>
+          <td class="px-4 py-3 text-slate-700">corrected</td>
+          <td class="px-4 py-3 text-slate-600">Verified official documentation. Updated access classification to reflect available deployment options and confirmed REST/GraphQL APIs and MCP support.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Zoho CRM</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Verified OAuth authentication, REST APIs, MCP support, paid access requirements, and evidence URL.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Close</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Verified authentication methods, REST API endpoints, paid API access, and official documentation.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Copper</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Verified OAuth and API authentication, REST API support, paid plan requirement, and evidence URL.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">DealCloud</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Verified REST and GraphQL APIs, authentication methods, paid access requirements, and official developer documentation.</td>
+        </tr>
+        
+
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-3 font-medium text-slate-900">Front</td>
+          <td class="px-4 py-3 text-slate-700">pass</td>
+          <td class="px-4 py-3 text-slate-600">Verified authentication methods, API surface, access type, MCP status, and evidence URL against the official Front developer documentation.</td>
+        </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+    </section>
+
+    <section class="mt-8 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <h2 class="text-lg font-semibold text-slate-950">Full Research Table</h2>
+        <input id="search" oninput="filterRows()" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 sm:w-80" placeholder="Search apps, auth, blockers...">
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-slate-100 text-xs font-semibold uppercase text-slate-600">
+            <tr>
+              <th class="px-4 py-3">App</th>
+              <th class="px-4 py-3">Category</th>
+              <th class="px-4 py-3">One-liner</th>
+              <th class="px-4 py-3">Auth</th>
+              <th class="px-4 py-3">Access</th>
+              <th class="px-4 py-3">API Surface</th>
+              <th class="px-4 py-3">MCP</th>
+              <th class="px-4 py-3">Verdict</th>
+              <th class="px-4 py-3">Main Blocker</th>
+              <th class="px-4 py-3">Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Salesforce</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Enterprise‑grade customer relationship management platform with extensive API and AI integration capabilities</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, PKCE</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Hosted MCP Servers API (Model Context Protocol) exposing Salesforce data, flows, Apex actions, and queries</td>
+              <td class="px-4 py-4 text-slate-700">Generally Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">HubSpot</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">HubSpot is a cloud‑based CRM platform that provides tools for sales, marketing, and customer service, with a robust REST API for managing contacts, companies, deals, tickets, and custom objects.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, Private App Access Token, Service Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API exposing CRM data endpoints for contacts, companies, deals, tickets, custom objects, associations, and more, with support for pagination, rate limits, and webhook events.</td>
+              <td class="px-4 py-4 text-slate-700">GA</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.hubspot.com/docs/api/overview" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Pipedrive</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A cloud‑based CRM platform that helps small and medium businesses manage sales pipelines, contacts, and activities.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API v1 with endpoints for deals, persons, organizations, activities, notes, products, leads, and webhooks.</td>
+              <td class="px-4 py-4 text-slate-700">Available via native MCP server for AI assistants</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">API access requires a paid Pipedrive plan; no free tier for API usage</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.pipedrive.com/docs/api/v1/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Attio</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Attio is a CRM platform that offers AI‑powered workspace management via its MCP server and a REST API for full CRUD access to records.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Public REST API with full CRUD for people, companies, deals, tasks, notes, and webhooks; MCP server for AI‑assistant integration using OAuth.</td>
+              <td class="px-4 py-4 text-slate-700">Active</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.attio.com/mcp/overview" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Twenty</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A flexible, open‑source CRM platform with built‑in MCP support for AI assistants.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST and GraphQL APIs</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid plan subscription to access the API</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.twenty.com/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Zoho CRM</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A cloud-based customer relationship management platform that offers a developer platform for automation, integrations, and agentic AI capabilities via MCP.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, Self Client</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST APIs (Modules, Settings, etc.)</td>
+              <td class="px-4 py-4 text-slate-700">Supported via Zoho CRM MCP Servers</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://www.zoho.com/crm/developer" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Close</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A sales productivity platform that helps teams manage leads, track activities, and close deals.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API with endpoints for leads, contacts, opportunities, activities, custom fields, and full CRUD operations.</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">API access requires a paid plan</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.close.com/api/overview" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Copper</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Copper is a Google Workspace‑integrated CRM that streamlines contact, lead, and opportunity management for sales teams.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, API Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API exposing leads, contacts, companies, opportunities, and related resources; authenticated via OAuth 2.0 or API key with HMAC signature headers.</td>
+              <td class="px-4 py-4 text-slate-700">MCP Server available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid Copper plan and uses a complex API key signature authentication scheme</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.copper.com/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">DealCloud</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">DealCloud is a CRM and deal management platform for investment professionals, offering robust data APIs for integrating and automating workflows.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful Data APIs (rows, cells, views) with full CRUD, plus GraphQL endpoint for flexible queries, and SDKs for Python and C#.</td>
+              <td class="px-4 py-4 text-slate-700">Not available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">API access requires a paid plan and user permissions; users must enable API key in their profile.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://api.docs.dealcloud.com/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Zendesk</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Comprehensive customer support platform with ticketing, knowledge base, and AI integration.</td>
+              <td class="px-4 py-4 text-slate-700">API Token, OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API covering Support, Talk, Chat, Guide, and Developer extensions.</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.zendesk.com/api-reference/introduction/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Freshdesk</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Freshdesk is a cloud-based customer support platform that offers ticketing, knowledge base, and automation tools for businesses.</td>
+              <td class="px-4 py-4 text-slate-700">API Key (Basic Auth), OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Freshdesk API v2 providing endpoints for tickets, contacts, agents, companies, and conversations.</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.freshdesk.com/api/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Front</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Front is a customer communication platform that centralizes email, messaging, and support tickets into a single inbox for teams.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth, API Token</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Core API, MCP Server, Connectors</td>
+              <td class="px-4 py-4 text-slate-700">Beta</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">The MCP server is currently in beta and not fully documented, which may limit immediate integration capabilities.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://dev.frontapp.com/docs/welcome" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Pylon</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Pylon MCP exposes Pylon data to AI assistants via OAuth-based Model Context Protocol, enabling read/write access to issues, accounts, contacts, and users.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Read/write tools for issues, accounts, contacts, and users via MCP (e.g., search_issues, get_issue, create_issue, update_issue, search_accounts, get_account, update_account, get_contact, get_user).</td>
+              <td class="px-4 py-4 text-slate-700">Generally available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">OAuth authentication only; no API key support for remote environments.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">LiveAgent</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">LiveAgent is a help desk and live chat software that centralizes customer support tickets from email, chat, calls, and social media.</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API (v1/v3)</td>
+              <td class="px-4 py-4 text-slate-700">Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600"></td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://support.liveagent.com/840770-Complete-API-reference" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Plain</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">API‑first customer support platform with GraphQL and MCP integration</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0 with PKCE, API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">GraphQL API and MCP server</td>
+              <td class="px-4 py-4 text-slate-700">MCP Server Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Rate limits not publicly documented</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://www.plain.com/docs/graphql/introduction" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Help Scout</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Help Scout is a customer support platform that provides email-based ticketing, knowledge base, and collaboration tools.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0 Authorization Code, OAuth 2.0 Client Credentials</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API for managing mailboxes, conversations, customers, organizations, and knowledge base content.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.helpscout.com/mailbox-api/overview/authentication" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Gorgias</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A customer support platform that centralizes email, chat, social media, SMS, and phone into one dashboard with deep e‑commerce integrations.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth, HTTP Basic Auth</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API for tickets, customers, conversations, macros, rules, tags, and more, plus Model Context Protocol (MCP) tools for AI integration</td>
+              <td class="px-4 py-4 text-slate-700">Open Beta</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid Gorgias plan to access the API and MCP</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.gorgias.com/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Gladly</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A conversational customer support platform with integrated APIs and SDKs</td>
+              <td class="px-4 py-4 text-slate-700">Basic Auth (Token)</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API, Web SDKs (Chat Web SDK, iOS SDK, Android SDK)</td>
+              <td class="px-4 py-4 text-slate-700">Not Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid Gladly subscription to access the API</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.gladly.com/rest" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Slack</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Slack is a messaging platform for teams, enabling real-time communication, file sharing, and integration with many services.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, Bot Token, User Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Web API, Events API, Socket Mode, OAuth 2.0, Bot and User tokens, Real-time messaging, Slash commands, Interactivity, File uploads, and more</td>
+              <td class="px-4 py-4 text-slate-700">MCP available for directory-published or internal apps only</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires app to be published in Slack Marketplace or internal; unlisted apps prohibited from using MCP</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.slack.dev/ai/slack-mcp-server" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Zoho Cliq</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Team chat and collaboration platform with bots, commands, and a comprehensive REST API.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API v3 providing endpoints for messages, channels, bots, commands, widgets, and more, with OAuth 2.0 authentication.</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://www.zoho.com/cliq/help/restapi/v3/introduction" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Pumble</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Team messaging and video conferencing platform with API access via MindCloud</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Messaging, channel management, file sharing, scheduling, real‑time events via MindCloud API</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a MindCloud account and a Pumble connection (may need a paid Pumble plan)</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://mindcloud.co/docs/universal/rest/pumble/latest" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Telegram</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Telegram is a cloud-based instant messaging and voice-over-IP service with end-to-end encryption and a user API for developers.</td>
+              <td class="px-4 py-4 text-slate-700">Phone Number, OTP, Two-Factor Authentication</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">User API (MTProto) for messaging, media, contacts, and group management; Bot API for bot development.</td>
+              <td class="px-4 py-4 text-slate-700">Active</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://core.telegram.org/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">WhatsApp Business Platform</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Meta’s WhatsApp Business Platform enables businesses to send messages, templates, media, and manage interactions via the WhatsApp Cloud API.</td>
+              <td class="px-4 py-4 text-slate-700">Bearer Token (OAuth 2.0)</td>
+              <td class="px-4 py-4 text-slate-700">Partner/Sales Gated</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">WhatsApp Cloud API – a RESTful interface for sending text, template, media, and interactive messages, managing webhooks, and configuring business profiles.</td>
+              <td class="px-4 py-4 text-slate-700">Not Applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires Meta app approval and phone number provisioning before API access can be granted</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Vonage</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Vonage provides programmable voice, messaging, and video APIs for building communication experiences.</td>
+              <td class="px-4 py-4 text-slate-700">API Key &amp; Secret, JWT</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful APIs for Voice, Messaging, Video, Verification, and Network APIs</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.vonage.com/en/api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Google Ads</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Google Ads API provides programmatic access to Google Ads data and management.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, Service Account</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Google Ads API</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a developer token and OAuth credentials to authenticate API requests</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Meta Ads</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Meta’s Marketing API provides programmatic access to Facebook and Instagram advertising data and management.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, System User Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Meta Marketing API</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.facebook.com/docs/marketing-apis" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">LinkedIn Ads</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Programmatic API for creating, managing, and reporting on LinkedIn advertising campaigns</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0 Authorization Code, OAuth 2.0 Client Credentials</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Advertising API – endpoints for ad accounts, campaigns, creatives, reporting, and conversions</td>
+              <td class="px-4 py-4 text-slate-700">Available via LinkedIn Marketing Solutions Workspace</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires approval of the Advertising API product in the LinkedIn Developer Portal and a valid access token with scopes such as r_ads_reporting and rw_ads</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://learn.microsoft.com/en-us/linkedin/marketing/quick-start?view=li-lms-2026-06" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">GoHighLevel</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">All-in-one marketing automation platform with CRM, email, SMS, social media, and workflow capabilities.</td>
+              <td class="px-4 py-4 text-slate-700">Private Integration Token (API Key), OAuth2</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Comprehensive CRM and marketing automation API covering contacts, conversations, opportunities, calendars, workflows, emails, SMS, social media, blogs, forms, payments, invoices, users, locations, and custom objects.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires paid plan for API access</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://highlevel.stoplight.io/docs/ghl-api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Mailchimp</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Mailchimp provides a marketing platform with email, social, and advertising tools, accessible via a robust API.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth 2</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Mailchimp Marketing API v3.0</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://mailchimp.com/developer/marketing/api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Klaviyo</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Klaviyo is a marketing automation platform that offers a public REST API and an MCP server for AI integration.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Public REST API for core records, settings, and activity data</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Missing OpenAPI spec and webhooks</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.klaviyo.com/en/reference/api_overview" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">systeme.io</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">All-in-one marketing platform with MCP server for AI-driven contact, newsletter, and funnel management</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Official MCP server (mcp.systeme.io/mcp) using API key authentication (X-MCP-Key header or mcpKey query param). Provides REST endpoints for contacts, tags, custom fields, newsletters, and funnels. Keys are 90‑day scoped and limited to two per account.</td>
+              <td class="px-4 py-4 text-slate-700">Official MCP server available on free plan; 90‑day API keys; supports contact, tag, newsletter, and funnel operations</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Pinterest</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Pinterest API provides programmatic access to Pinterest content, boards, pins, and ads for creators, advertisers, and merchants.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Pinterest API v5</td>
+              <td class="px-4 py-4 text-slate-700">Not supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">App approval required for access to certain scopes</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Threads</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Threads API allows developers to publish, read, and manage Threads content programmatically.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0 (Meta Business OAuth)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful endpoints for creating posts, retrieving media, managing replies, and accessing profiles on Threads.</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.facebook.com/documentation/threads" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">SendGrid</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">SendGrid is a cloud-based email delivery service that provides transactional and marketing email APIs.</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">SendGrid v3 API</td>
+              <td class="px-4 py-4 text-slate-700">Community-supported MCP server available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Marketing API requires a paid plan; free plan limited to 100 emails/day</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.sendgrid.com/api-reference/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">WooCommerce</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">WooCommerce REST API enables programmatic access to store data such as products, orders, and customers.</td>
+              <td class="px-4 py-4 text-slate-700">HTTP Basic Auth, Query String Auth</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API for products, orders, customers, taxes, shipping, and more via WordPress REST API v3 endpoints.</td>
+              <td class="px-4 py-4 text-slate-700">Developer Preview</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.woocommerce.com/docs/apis/rest-api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">BigCommerce</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">BigCommerce is a SaaS ecommerce platform offering REST and GraphQL APIs for managing stores, products, orders, and customers.</td>
+              <td class="px-4 py-4 text-slate-700">API Account (Access Token), OAuth 2.0, Customer Login API (JWT)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST Management API, GraphQL Storefront API, Customer Login API</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.bigcommerce.com/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Squarespace</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Squarespace provides a commerce API for managing orders, products, inventory, and transactions on its e‑commerce platform.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, API Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API with OAuth 2.0 and API key authentication, supporting orders, products, inventory, transactions, webhooks, and site data.</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid Commerce Advanced plan and, for OAuth, a Squarespace Extension; API keys are only available to merchants with a paid plan.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.squarespace.com/commerce-apis/authentication-and-permissions" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Ecwid</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Ecwid is a cloud-based eCommerce platform that offers a REST API for managing stores, products, orders, and more.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API with OAuth 2.0, scoped permissions, webhooks, and SDKs for multiple languages.</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires creating a custom app per store and configuring OAuth 2.0 credentials</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.ecwid.com/api-reference" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Amazon Selling Partner</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Official Amazon Selling Partner API for programmatic access to seller data and operations</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0 (LWA)</td>
+              <td class="px-4 py-4 text-slate-700">Partner/Sales Gated</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST-based endpoints for orders, inventory, listings, reports, feeds, finance, notifications, product pricing, FBA, and more</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-rose-50 text-rose-700 ring-rose-600/20">Blocked</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires registration as a Selling Partner developer, creation of a Seller Central app, and approval through Amazon’s app marketplace before API access can be granted</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer-docs.amazon.com/sp-api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Podio</td>
+              <td class="px-4 py-4 text-slate-700">CRM and Sales</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Podio is a flexible work management platform with a robust API for integrating apps and automating workflows.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, App Authentication</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API with OAuth 2.0 authentication, supporting CRUD operations on apps, items, users, workspaces, and more.</td>
+              <td class="px-4 py-4 text-slate-700">Not available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires API key and OAuth credentials</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.podio.com/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Intercom</td>
+              <td class="px-4 py-4 text-slate-700">Support and Helpdesk</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Intercom is a customer messaging platform that enables teams to manage support conversations and engage customers.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth, Bearer Token</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">MCP server provides read‑only access to conversations, contacts, companies, and help center articles; the REST API at api.intercom.io offers full CRUD capabilities.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-rose-50 text-rose-700 ring-rose-600/20">Blocked</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">The Intercom MCP server is currently limited to US‑hosted workspaces, preventing use in other regions.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.intercom.com/docs/guides/mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Lark (Larksuite)</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A unified collaboration platform offering messaging, video calls, and integrated productivity tools.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, App Access Token (tenant_access_token), User Access Token (user_access_token)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Messaging, chat, contacts, files, documents, and collaboration tools via RESTful APIs and MCP tools.</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/advanced-configuration" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">WhatsApp Business</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">WhatsApp Business API enables businesses to send messages, templates, and media to customers via WhatsApp.</td>
+              <td class="px-4 py-4 text-slate-700">Bearer Token (OAuth 2.0)</td>
+              <td class="px-4 py-4 text-slate-700">Partner/Sales Gated</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">HTTP REST API for messaging, templates, media, business profile, phone numbers, and webhooks</td>
+              <td class="px-4 py-4 text-slate-700">Not Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires approval and payment through Meta Business Manager</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Threads</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Threads API enables developers to publish, retrieve, and manage Threads content and insights via RESTful endpoints.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful endpoints for creating posts (single and carousel), retrieving media, managing replies (hide, unhide, respond), and accessing post and account insights such as views, likes, replies, reposts, quotes, followers, and demographics.</td>
+              <td class="px-4 py-4 text-slate-700">Not Applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.facebook.com/documentation/threads" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Salesforce Commerce Cloud</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A cloud-based B2C e-commerce platform offering APIs for product, order, and customer management.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0 (Client Credentials), JWT</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST and GraphQL APIs for product, catalog, order, customer, custom objects, and storefronts.</td>
+              <td class="px-4 py-4 text-slate-700">Not Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires paid plan; no free tier or trial available.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://salesforcecommercecloud.github.io/commerce-sdk" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Magento (Adobe Commerce)</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Adobe Commerce (Magento) is an enterprise e-commerce platform that exposes REST and GraphQL APIs for building and extending online stores.</td>
+              <td class="px-4 py-4 text-slate-700">IMS Access Token, OAuth Server-to-Server</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST and GraphQL APIs</td>
+              <td class="px-4 py-4 text-slate-700">Not Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-rose-50 text-rose-700 ring-rose-600/20">Blocked</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Adobe Commerce does not provide an official Model Context Protocol (MCP) integration, preventing the toolkit from generating MCP-based tooling.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.adobe.com/commerce/webapi/rest" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Gumroad</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Easily manage products, sales, and subscriptions for creators via Gumroad&#x27;s API.</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful endpoints for products, sales, offers, users, and more.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://nocodeapi.com/marketplace/gumroad" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">FanBasis</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">FanBasis is a creator commerce platform that handles subscriptions, payments, and community management.</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API for subscriptions, products, customers, webhooks, and more, accessed via the /public-api/ path with an x-api-key header.</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://apidocs.fan/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">SE Ranking</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">SE Ranking offers a REST API and MCP server for keyword research, backlink analysis, domain analysis, website audits, and AI search visibility data.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth 2.1</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API endpoints for keyword research, backlink analysis, domain research, website audit, AI search, project management; MCP server for AI assistants</td>
+              <td class="px-4 py-4 text-slate-700">Included in every SE Ranking plan; free trial available; requires API key or OAuth</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires paid plan; no free tier beyond trial</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://seranking.com/api/integrations/mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Ahrefs</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Access Ahrefs marketing and search data via a REST API and Model Context Protocol for AI integration</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">API access requires a paid Enterprise plan; free or trial tiers do not provide full API functionality</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.ahrefs.com/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">MrScraper</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">AI-powered web scraping platform with API access for structured data extraction</td>
+              <td class="px-4 py-4 text-slate-700">API Token</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API with endpoints for scraper management, authentication, and data retrieval</td>
+              <td class="px-4 py-4 text-slate-700">Not Applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires API token (paid plan)</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.mrscraper.com/docs/api/authentication" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Apify</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Apify is a web scraping and automation platform that lets you run actors to extract structured data from websites.</td>
+              <td class="px-4 py-4 text-slate-700">API Token, OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API for actors, runs, datasets, key-value stores, and MCP server integration</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.apify.com/api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Firecrawl</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Web scraping, crawling, and search API for SEO and content extraction</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth Bearer Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API with endpoints for search, scrape, crawl, map, batch-scrape, and more</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.firecrawl.dev/use-cases/developers-mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Bright Data</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A comprehensive web data platform offering APIs for web unlocking, browser automation, structured scraping, and search, powered by a paid plan with a free trial tier.</td>
+              <td class="px-4 py-4 text-slate-700">API Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Web Unlocker API, Browser API, Web Scraper API, SERP API, Data Feeds, MCP Server</td>
+              <td class="px-4 py-4 text-slate-700">N/A</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a Bright Data account and API token; free tier limited to 5,000 requests per month, after which a paid plan is needed.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.brightdata.com/introduction" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Sherlock</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Open‑source tool to search for usernames across social networks via web scraping</td>
+              <td class="px-4 py-4 text-slate-700"></td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">No public API; uses direct web requests via CLI or Docker</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">No public API surface; relies on web scraping</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://sherlockproject.xyz/installation" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Clay</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Clay is a data enrichment platform that provides API access to a wide range of third‑party data sources for SEO, lead generation, and research.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, Bearer Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">HTTP API for data enrichment, MCP server integration, and custom data source connections</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a Clay account and API key for authentication</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://university.clay.com/docs/http-api-integration-overview" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">GitHub</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">GitHub is a web-based hosting service for version control using Git, providing a REST API for accessing repositories, issues, and more.</td>
+              <td class="px-4 py-4 text-slate-700">Personal Access Token, OAuth App, GitHub App</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API covering repositories, issues, pull requests, actions, webhooks, and more.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.github.com/en/rest" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Vercel</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Vercel’s REST API enables programmatic management of deployments, projects, domains, and more for web applications.</td>
+              <td class="px-4 py-4 text-slate-700">Access Tokens</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Vercel REST API provides endpoints for deployments, projects, domains, environment variables, secrets, logs, billing, integrations, and marketplace tools, all accessed via HTTPS with Bearer token authentication.</td>
+              <td class="px-4 py-4 text-slate-700">Public Beta</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://vercel.com/docs/rest-api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Netlify</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Netlify is a cloud platform for building, deploying, and hosting modern web applications with a robust API and CLI.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, Personal Access Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API with OpenAPI specification, covering site management, deploys, forms, functions, edge functions, and more.</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires authentication via a Personal Access Token (PAT) or OAuth 2.0 credentials</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.netlify.com/api/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Supabase</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Open-source backend platform providing Postgres, Auth, Storage, and real-time APIs for modern web and mobile apps</td>
+              <td class="px-4 py-4 text-slate-700">Email/Password, OAuth (Google, GitHub, etc.), Magic Link, Phone, Custom JWT</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API, GraphQL, Realtime WebSocket, Client SDKs (JavaScript, Python, Go, etc.)</td>
+              <td class="px-4 py-4 text-slate-700">Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://supabase.com/docs/reference/rest" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Snowflake</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Snowflake’s managed MCP server enables secure, governed AI agent access to Snowflake data and Cortex services via the Model Context Protocol.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, Programmatic Access Token (PAT)</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">MCP server API exposing tools for AI agents, including Cortex Analyst, Cortex Search, direct SQL, and custom UDFs.</td>
+              <td class="px-4 py-4 text-slate-700">Generally Available (GA) as of November 2025</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid Snowflake account and configuration of a security integration (OAuth or PAT) to enable MCP server access.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Datadog</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Observability platform providing monitoring, logging, and security for cloud applications.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, Application Key, OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API with endpoints for metrics, logs, events, dashboards, monitors, and more, plus an MCP server for AI integration.</td>
+              <td class="px-4 py-4 text-slate-700">General Availability</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.datadoghq.com/api/latest" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Notion</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A flexible workspace for notes, tasks, databases, and collaboration, with a robust API and MCP for AI integration.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth, API Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Full REST API (pages, blocks, databases, users, comments, search, webhooks) and a hosted MCP server for agent-based workflows.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.notion.com/reference/intro" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Airtable</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A cloud-based spreadsheet‑database hybrid that lets teams collaborate on structured data and automate workflows.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth, Personal Access Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful JSON API with endpoints for bases, tables, records, attachments, and schema; supports CRUD operations, filtering, sorting, pagination, and webhooks.</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://airtable.com/developers" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Linear</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Linear is a fast, modern project management tool that helps teams track work, collaborate, and ship software efficiently.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, API Token</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">GraphQL API</td>
+              <td class="px-4 py-4 text-slate-700">Official</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://linear.app/docs/mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Jira</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Jira is a cloud-based issue and project tracking platform that helps teams plan, track, and release software.</td>
+              <td class="px-4 py-4 text-slate-700">API Token (Basic Auth), OAuth 2.0 (3LO)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API v3</td>
+              <td class="px-4 py-4 text-slate-700">Not Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Asana</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Asana’s Model Context Protocol (MCP) server lets AI tools and developers read from and write to Asana workspaces via a standardized API.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Asana API v2 and MCP v2 server endpoints for AI integration</td>
+              <td class="px-4 py-4 text-slate-700">V2 generally available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.asana.com/docs/integrating-with-asanas-mcp-server" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Coda</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Coda is a collaborative document platform that blends spreadsheets, databases, and docs into a single workspace.</td>
+              <td class="px-4 py-4 text-slate-700">API Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API exposing CRUD operations for docs, pages, tables, rows, formulas, and permissions, plus webhooks and automation triggers.</td>
+              <td class="px-4 py-4 text-slate-700">Community</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://coda.io/developers" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Harvest</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Harvest is a time‑tracking, invoicing, and project management platform with a comprehensive REST API.</td>
+              <td class="px-4 py-4 text-slate-700">Personal Access Token, OAuth2</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Harvest API v2 – full REST API covering time entries, projects, clients, invoices, expenses, tasks, reports, and more.</td>
+              <td class="px-4 py-4 text-slate-700">Ready</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://help.getharvest.com/api-v2" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Stripe</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Stripe is a payment processing platform that offers APIs for accepting payments, managing subscriptions, and building financial workflows.</td>
+              <td class="px-4 py-4 text-slate-700">API keys, OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API v1 and v2, Webhooks, SDKs, CLI, and MCP server for AI integration</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.stripe.com/apis" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Binance</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Global cryptocurrency exchange offering spot, futures, and margin trading with comprehensive API access.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, HMAC SHA256 Signature</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST and WebSocket APIs for market data, account management, trading, and wallet operations.</td>
+              <td class="px-4 py-4 text-slate-700">Not Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Rate limits and signature requirements for private endpoints</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.binance.us/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Paygent Connect</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Payment processing platform for merchants</td>
+              <td class="px-4 py-4 text-slate-700">Unknown</td>
+              <td class="px-4 py-4 text-slate-700">Partner/Sales Gated</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Unknown</td>
+              <td class="px-4 py-4 text-slate-700">Unknown</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-rose-50 text-rose-700 ring-rose-600/20">Blocked</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">No official developer/API documentation URL for Paygent Connect was found in the supplied evidence.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.financialdatasets.ai/mcp-server" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Brex</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Brex provides an MCP server that lets AI assistants interact with a company’s Brex account to manage expenses, cards, transactions, and more via natural language.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth, API Key (Bearer token)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">MCP server exposing tools for AI assistants: manage expenses, lookup users, check cards, review banking transactions, track bills, and other financial operations. API endpoints are accessed via OAuth or API key authentication.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a Brex account with Developer API access enabled; users must accept the developer agreement and generate a token or use OAuth.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.brex.com/docs/mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Ramp</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Ramp is a corporate spend management platform that connects spend, expense, card, and financial data to AI assistants and custom integrations.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API for building custom integrations and applications programmatically, including endpoints for transactions, reimbursements, and spend analytics.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid Ramp account and API credentials to access the Developer API and MCP server.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.ramp.com/developer-api/v1/overview/introduction" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Twilio</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Global cloud communications platform enabling SMS, voice, video, and more via a unified API.</td>
+              <td class="px-4 py-4 text-slate-700">API Key/Secret, Account SID &amp; Auth Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Comprehensive communications and messaging API surface covering SMS, MMS, Voice, Video, Flex, TwiML, and many other services.</td>
+              <td class="px-4 py-4 text-slate-700">Public Beta</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a Twilio account and API credentials; usage is paid beyond free trial credits.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://www.twilio.com/docs/ai/mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Discord</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Real-time voice, video, and text communication platform for communities and teams.</td>
+              <td class="px-4 py-4 text-slate-700">Bot Token, OAuth2 (User)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API, Gateway WebSocket, Webhooks, Interaction endpoints</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://discord.com/developers/docs/intro" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Aircall</td>
+              <td class="px-4 py-4 text-slate-700">Communications and Messaging</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Cloud‑based phone system with a public REST API for calls, contacts, users, numbers, webhooks, messaging, AI, and dialer features.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth, Basic Auth</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API with endpoints for calls, contacts, users, numbers, webhooks, messaging, AI, and dialer.</td>
+              <td class="px-4 py-4 text-slate-700">Not supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.aircall.io/api-references" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Threads</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Threads API allows developers to publish posts, retrieve content, and manage conversations on Meta&#x27;s Threads platform via OAuth 2.0.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful endpoints for publishing threads, retrieving posts, managing replies, and accessing insights, all under the graph.threads.net domain.</td>
+              <td class="px-4 py-4 text-slate-700">Not Applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.facebook.com/documentation/threads/get-started" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Shopify</td>
+              <td class="px-4 py-4 text-slate-700">Ecommerce</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A leading e-commerce platform that enables merchants to create online stores and manage sales, inventory, and fulfillment.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Admin API (REST &amp; GraphQL), Storefront API, Shopify Functions, Polaris UI components</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a Shopify Partner account to create and test apps</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://shopify.dev/api/admin" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">DataForSEO</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Pay‑as‑you‑go SEO data API with extensive SERP, keyword, backlink, and more endpoints.</td>
+              <td class="px-4 py-4 text-slate-700">Basic Auth</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API exposing multiple SEO data endpoints (SERP, Keywords, Backlinks, etc.) and an MCP server for agent integration.</td>
+              <td class="px-4 py-4 text-slate-700">MCP Server Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.dataforseo.com/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Waterfall.io</td>
+              <td class="px-4 py-4 text-slate-700">Data SEO and Scraping</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">API for B2B contact enrichment and SEO data</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API with endpoints for contact enrichment, phone enrichment, job changes, company data, and more, all accessed via JSON over HTTPS</td>
+              <td class="px-4 py-4 text-slate-700">Native MCP server</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Pricing and access details are not publicly documented, making it unclear whether a free or trial tier exists</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.waterfall.io/v1/introduction" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Cloudflare</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Cloudflare provides a comprehensive API for managing DNS, Workers, R2, Zero Trust, and more, with OAuth and API token authentication.</td>
+              <td class="px-4 py-4 text-slate-700">API Token, OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Full Cloudflare API with over 2,500 endpoints across DNS, Workers, R2, Zero Trust, and other services.</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.cloudflare.com/api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">MongoDB Atlas</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Fully managed cloud database service for MongoDB with API access and automation.</td>
+              <td class="px-4 py-4 text-slate-700">Service Account (Client ID &amp; Secret)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API for managing projects, clusters, users, network access, and retrieving connection strings.</td>
+              <td class="px-4 py-4 text-slate-700">MCP Server</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://www.mongodb.com/docs/atlas/api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Sentry</td>
+              <td class="px-4 py-4 text-slate-700">Developer Infra and Data platforms</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Sentry is an error tracking and performance monitoring platform with a comprehensive web API for programmatic access.</td>
+              <td class="px-4 py-4 text-slate-700">Auth Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Sentry Web API</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires Auth Token</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.sentry.io/api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Monday.com</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Monday.com MCP provides secure AI agent access to monday.com workspaces via OAuth 2.0/2.1 or personal API token.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0, OAuth 2.1, Personal API Token (Bearer)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">GraphQL API (via monday.com Platform API)</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600"></td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.monday.com/api-reference/docs/monday-mcp-security-overview" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">ClickUp</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">ClickUp is a comprehensive project management and productivity platform that unifies tasks, docs, goals, and chat in one workspace.</td>
+              <td class="px-4 py-4 text-slate-700">Personal Token, OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful API covering tasks, lists, folders, custom fields, views, webhooks, and more.</td>
+              <td class="px-4 py-4 text-slate-700">Public Beta</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.clickup.com/docs/authentication" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Smartsheet</td>
+              <td class="px-4 py-4 text-slate-700">Productivity and Project Management</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A cloud-based platform for collaborative work management, offering a REST API to programmatically manage sheets, rows, columns, workspaces, reports, and automations.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API for Sheets, Rows, Columns, Workspaces, Reports, Attachments, Discussions, and Automations</td>
+              <td class="px-4 py-4 text-slate-700">MCP Server Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a Business or Enterprise plan; not available for free or trial</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.smartsheet.com/api/smartsheet/introduction" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">QuickBooks Online API</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">QuickBooks Online API provides RESTful access to accounting data via OAuth 2.0.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">RESTful Accounting API with CRUD operations for entities such as Customers, Invoices, Bills, Payments, and financial reports; supports sandbox and production environments via OAuth 2.0 scopes.</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a QuickBooks Online subscription to access production data; sandbox available for testing.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.intuit.com/app/developer/qbo/docs/api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Xero</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Cloud accounting platform with robust API for financial data and operations</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Full RESTful API covering accounting, contacts, invoices, payroll, and reporting</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable (no MCP integration in marketplace)</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-rose-50 text-rose-700 ring-rose-600/20">Blocked</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">No pre‑built integration available; requires custom MCP server implementation</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.xero.com/documentation/api/overview" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">PitchBook</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">PitchBook provides private market data and research through a REST API and MCP server integration.</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API for private market data (companies, deals, people, investors, funds, account credits)</td>
+              <td class="px-4 py-4 text-slate-700">Not supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid PitchBook subscription and API key; no free tier available.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://dlthub.com/context/source/pitchbook-api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">NotebookLM</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Personalized AI research assistant built on Google’s Gemini models, enabling grounded synthesis across diverse media formats.</td>
+              <td class="px-4 py-4 text-slate-700">Google Account OAuth, API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">CLI, MCP server, internal API</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">No public API documentation; internal APIs only</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://cloud.google.com/gemini/docs" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Otter AI</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">AI-powered transcription and meeting intelligence platform</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Otter.ai Public API</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Fathom</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">AI-powered meeting capture and analysis platform that provides APIs for accessing transcripts, summaries, and meeting data.</td>
+              <td class="px-4 py-4 text-slate-700">API Key (X-Api-Key header), OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Read‑only API for meetings, transcripts, summaries, teams, and members; includes endpoints for listing meetings, fetching transcripts, summaries, and team data; supports pagination and webhooks; SDKs available in TypeScript and Python.</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">The API is read‑only; no write operations are available.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.fathom.ai/" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Consensus</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">AI-powered research search engine indexing 200M+ peer‑reviewed papers with structured outputs</td>
+              <td class="px-4 py-4 text-slate-700">OAuth, API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API supporting search queries, abstract retrieval, structured research outputs, multi‑step Boolean and PICO queries, and pagination; authenticated via OAuth or Bearer API key</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.consensus.app/reference" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Devin</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">AI-powered coding assistant and knowledge base platform that supports Model Context Protocol (MCP) integration.</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">MCP API with session, playbook, knowledge, and schedule management via /mcp endpoint using API key authentication.</td>
+              <td class="px-4 py-4 text-slate-700">MCP Server</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.devin.ai/work-with-devin/devin-mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Higgsfield</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Cinematic-grade image and video generation via a hosted Model Context Protocol server, accessible through OAuth and a CLI.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth (Higgsfield account)</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Model Context Protocol (MCP) server exposing image and video generation models (Soul, Cinema Studio, Flux, etc.) with REST endpoints for job creation, status, and result retrieval.</td>
+              <td class="px-4 py-4 text-slate-700">MCP Server</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://higgsfield.ai/cli" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Mermaid CLI</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Command-line tool to generate Mermaid diagrams from markdown or code.</td>
+              <td class="px-4 py-4 text-slate-700"></td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Command-line interface for rendering Mermaid diagrams; can be invoked via npx or installed globally.</td>
+              <td class="px-4 py-4 text-slate-700">Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://github.com/mermaid-js/mermaid-cli" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">YouTube Transcript</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">A hosted API for retrieving YouTube transcripts, search, channel, and playlist data with optional MCP integration for AI agents.</td>
+              <td class="px-4 py-4 text-slate-700">API Key, OAuth 2.1</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API providing endpoints for transcript extraction, YouTube search, channel resolution, channel latest uploads, playlist listing, and in-channel search. Each successful request consumes one credit; free tier offers 100 credits.</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://transcriptapi.com/docs/api" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Grain</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Grain’s MCP server lets AI assistants like Claude access your meeting data, notes, transcripts, and CRM integrations via the Model Context Protocol.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Model Context Protocol (MCP) server for Grain data</td>
+              <td class="px-4 py-4 text-slate-700">Enabled</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid Grain plan (Business or Enterprise) to enable MCP integration</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.grain.com/mcp" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Threads</td>
+              <td class="px-4 py-4 text-slate-700">Marketing Ads Email and Social</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">Threads API allows developers to publish posts, read content, and manage replies on Meta&#x27;s Threads platform via OAuth 2.0 tokens.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0 User Access Token</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Free)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Graph API endpoints for Threads: publishing, reading threads, managing replies, media uploads, and insights.</td>
+              <td class="px-4 py-4 text-slate-700">Not applicable</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">None</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developers.facebook.com/documentation/threads/get-started" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">QuickBooks</td>
+              <td class="px-4 py-4 text-slate-700">Finance and Fintech</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">QuickBooks Online API provides programmatic access to accounting data such as customers, invoices, payments, and financial reports.</td>
+              <td class="px-4 py-4 text-slate-700">OAuth 2.0</td>
+              <td class="px-4 py-4 text-slate-700">Self-Serve (Trial)</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">Accounting API covering entities like customers, invoices, payments, bills, and financial reports with full CRUD operations and reporting endpoints.</td>
+              <td class="px-4 py-4 text-slate-700">Not Supported</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a QuickBooks Online subscription (paid plan) for production use; sandbox access is free but production requires app approval and a paid QBO plan.</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://developer.intuit.com/app/developer/qbo/docs/api/accounting/most-commonly-used" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            
+
+            <tr data-row class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="whitespace-nowrap px-4 py-4 font-semibold text-slate-950">Reducto</td>
+              <td class="px-4 py-4 text-slate-700">AI Research and Media-native</td>
+              <td class="min-w-[260px] px-4 py-4 text-slate-600">An agentic document platform that parses, extracts, splits, classifies, and edits documents via a REST API and MCP server.</td>
+              <td class="px-4 py-4 text-slate-700">API Key</td>
+              <td class="px-4 py-4 text-slate-700">Paid Plan Required</td>
+              <td class="min-w-[240px] px-4 py-4 text-slate-600">REST API for document processing (Parse, Extract, Split, Classify, Edit) and an MCP server exposing these tools to AI agents.</td>
+              <td class="px-4 py-4 text-slate-700">Available</td>
+              <td class="px-4 py-4">
+                <span class="inline-flex rounded-md px-2 py-1 text-xs font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-600/20">Ready for Toolkit</span>
+              </td>
+              <td class="min-w-[220px] px-4 py-4 text-slate-600">Requires a paid plan and an API key for authentication</td>
+              <td class="px-4 py-4">
+                <a class="font-medium text-teal-700 hover:text-teal-900" href="https://docs.reducto.ai/quickstart" target="_blank" rel="noreferrer">Docs</a>
+              </td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

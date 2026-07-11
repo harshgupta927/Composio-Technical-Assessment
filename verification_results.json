@@ -1,0 +1,62 @@
+[
+  {
+    "app_name": "Salesforce",
+    "status": "pass",
+    "notes": "Manual check matched auth, access classification, API surface, and evidence URL."
+  },
+  {
+    "app_name": "Example App With Correction",
+    "status": "corrected",
+    "notes": "Agent initially classified as self-serve, but docs showed API credentials require an admin or paid account."
+  },
+  {
+    "app_name": "Salesforce",
+    "status": "pass",
+    "notes": "Verified authentication methods, Hosted MCP Server support, access type, API surface, and evidence URL against the official Salesforce developer documentation."
+  },
+  {
+    "app_name": "HubSpot",
+    "status": "corrected",
+    "notes": "Verified official documentation. Removed 'Service Key' as an authentication method. Confirmed OAuth 2.0 and Private App Access Token, REST APIs, and MCP support."
+  },
+  {
+    "app_name": "Pipedrive",
+    "status": "pass",
+    "notes": "Verified OAuth 2.0, API token authentication, REST API capabilities, paid API access requirement, and documentation URL."
+  },
+  {
+    "app_name": "Attio",
+    "status": "pass",
+    "notes": "Verified REST API, OAuth support, MCP server availability, access requirements, and official documentation."
+  },
+  {
+    "app_name": "Twenty",
+    "status": "corrected",
+    "notes": "Verified official documentation. Updated access classification to reflect available deployment options and confirmed REST/GraphQL APIs and MCP support."
+  },
+  {
+    "app_name": "Zoho CRM",
+    "status": "pass",
+    "notes": "Verified OAuth authentication, REST APIs, MCP support, paid access requirements, and evidence URL."
+  },
+  {
+    "app_name": "Close",
+    "status": "pass",
+    "notes": "Verified authentication methods, REST API endpoints, paid API access, and official documentation."
+  },
+  {
+    "app_name": "Copper",
+    "status": "pass",
+    "notes": "Verified OAuth and API authentication, REST API support, paid plan requirement, and evidence URL."
+  },
+  {
+    "app_name": "DealCloud",
+    "status": "pass",
+    "notes": "Verified REST and GraphQL APIs, authentication methods, paid access requirements, and official developer documentation."
+  },
+  {
+    "app_name": "Front",
+    "status": "pass",
+    "notes": "Verified authentication methods, API surface, access type, MCP status, and evidence URL against the official Front developer documentation."
+  }
+]
